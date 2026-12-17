@@ -1,0 +1,32 @@
+<header class="top">
+    <div>
+        <h1>Revenue &amp; costs</h1>
+        <p class="sub" id="sub">Loading...</p>
+    </div>
+    <div class="chips" id="view" role="group" aria-label="Chart view">
+        <button class="chip on" data-v="month">Monthly</button>
+        <button class="chip" data-v="quarter">Quarterly</button>
+    </div>
+</header>
+
+<p class="note" id="note"></p>
+
+<section class="grid kpis" id="kpis"></section>
+
+<section class="grid two">
+    <div class="card">
+        <h2>Revenue, costs and profit</h2>
+        <div class="chart tall"><canvas id="c-main"></canvas></div>
+    </div>
+    <div class="card">
+        <h2>Where the money goes</h2>
+        <div class="chart tall"><canvas id="c-costs"></canvas></div>
+    </div>
+</section>
+
+<section class="card" style="margin-bottom:16px">
+    <h2>Target attainment by region &amp; quarter</h2>
+    <table id="t-att"></table>
+</section>
+
+<p class="foot">Data: <code>revenue.xlsx</code> (sheets <code>Revenue</code>, <code>Costs</code>) and <code>yearly_targets.xlsx</code> (<code>Targets</code>, <code>Actuals</code>, <code>Attainment</code>) - profit, margins and attainment are spreadsheet formulas.</p>

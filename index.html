@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KAM.SOFTWARE - Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <header class="kb-head">
+            <div class="logo-container">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"></path>
+                </svg>
+            </div>
+            <h1 class="kb-title">Sheets</h1>
+            <button class="icon-btn" type="button" id="toggle-sidebar" title="Toggle Sidebar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                </svg>
+            </button>
+        </header>
+
+        <div class="menu-items">
+            <div class="menu-item" data-action="new-file" title="New file">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span>New file</span>
+            </div>
+            <div class="menu-item" data-action="reports" title="Reports">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <line x1="10" y1="9" x2="8" y2="9" />
+                </svg>
+                <span>Reports</span>
+            </div>
+            <div class="menu-item" data-action="dashboards" title="Dashboards">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Dashboards</span>
+            </div>
+            <div class="menu-spacer"></div>
+        </div>
+
+        <div class="kb-actions-row">
+            <div class="kb-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="6.5" />
+                    <path d="m20 20-3.6-3.6" />
+                </svg>
+                <input id="kb-search" type="search" placeholder="Search..." autocomplete="off" spellcheck="false">
+            </div>
+            <button class="icon-btn" type="button" title="Import" data-action="import">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+            </button>
+            <button class="icon-btn" type="button" title="Export" data-action="export">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="kb-separator" role="separator"></div>
+
+        <div class="kb-body">
+            <div class="tree" id="tree" role="tree" aria-label="Files"></div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="top-tabs" id="tabs-container"></div>
+
+        <div class="toolbar" id="toolbar">
+            <div class="tb-group" role="group" aria-label="History">
+            <button class="toolbar-btn" title="Undo" data-tool="undo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>
+            </button>
+            <button class="toolbar-btn" title="Redo" data-tool="redo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>
+            </button>
+            </div>
+
+            <div class="tb-group" role="group" aria-label="Font">
+
+            <!-- font + size -->
+            <div class="tb-wrap">
+                <button class="toolbar-btn toolbar-select" id="font-btn" title="Font" aria-haspopup="listbox" style="width:112px;">
+                    <span id="font-family-label">Default</span><svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>
+                </button>
+                <div id="font-menu" class="toolbar-menu hidden" role="listbox"></div>
+            </div>
+            <div class="size-stepper">
+                <button class="toolbar-btn" title="Decrease font size" data-tool="font-size-down" aria-label="Decrease font size">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>
+                </button>
+                <div class="tb-wrap">
+                    <input id="font-size-input" class="size-input" type="text" inputmode="decimal" value="10" title="Font size" aria-label="Font size" autocomplete="off" spellcheck="false">
+                    <div id="font-size-menu" class="toolbar-menu hidden" role="listbox"></div>
+                </div>
+                <button class="toolbar-btn" title="Increase font size" data-tool="font-size-up" aria-label="Increase font size">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/><path d="M12 6v12"/></svg>
+                </button>
+            </div>
+            </div>
+
+            <div class="tb-group" role="group" aria-label="Text style">
+
+            <button class="toolbar-btn" title="Bold" data-tool="bold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M6 4h8a4 4 0 0 1 0 8H6z" /><path d="M6 12h9a4 4 0 0 1 0 8H6z" /></svg>
+            </button>
+            <button class="toolbar-btn" title="Italic" data-tool="italic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><line x1="19" y1="4" x2="10" y2="4" /><line x1="14" y1="20" x2="5" y2="20" /><line x1="15" y1="4" x2="9" y2="20" /></svg>
+            </button>
+            <button class="toolbar-btn" title="Underline" data-tool="underline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M6 4v6a6 6 0 0 0 12 0V4" /><line x1="4" y1="20" x2="20" y2="20" /></svg>
+            </button>
+                        <button class="toolbar-btn" title="Strikethrough (Ctrl+Shift+X)" data-tool="strike" aria-label="Strikethrough (Ctrl+Shift+X)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+            </button>
+            </div>
+
+            <div class="tb-group" role="group" aria-label="Colours">
+            <div style="position:relative;">
+                <button class="toolbar-btn" id="text-color-btn" title="Text Color" style="position:relative;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 20h16" />
+                        <path d="m10 4-4 12h8L10 4z" />
+                    </svg>
+                </button>
+                <div id="text-color-palette" class="color-palette hidden">
+                    <!-- 1) Skala szarości -->
+                    <div class="color-swatch" style="background:#ffffff" data-color="#ffffff"></div>
+                    <div class="color-swatch" style="background:#e8e9ed" data-color="#e8e9ed"></div>
+                    <div class="color-swatch" style="background:#9a9da6" data-color="#9a9da6"></div>
+                    <div class="color-swatch" style="background:#6b6e77" data-color="#6b6e77"></div>
+                    <div class="color-swatch" style="background:#3f4249" data-color="#3f4249"></div>
+                    <div class="color-swatch" style="background:#1a1b1f" data-color="#1a1b1f"></div>
+                    <!-- 2) Czerwień / róż -->
+                    <div class="color-swatch" style="background:#fecaca" data-color="#fecaca"></div>
+                    <div class="color-swatch" style="background:#f87171" data-color="#f87171"></div>
+                    <div class="color-swatch" style="background:#ef4444" data-color="#ef4444"></div>
+                    <div class="color-swatch" style="background:#dc2626" data-color="#dc2626"></div>
+                    <div class="color-swatch" style="background:#ec4899" data-color="#ec4899"></div>
+                    <div class="color-swatch" style="background:#831843" data-color="#831843"></div>
+                    <!-- 3) Pomarańcz / bursztyn -->
+                    <div class="color-swatch" style="background:#fed7aa" data-color="#fed7aa"></div>
+                    <div class="color-swatch" style="background:#fb923c" data-color="#fb923c"></div>
+                    <div class="color-swatch" style="background:#f97316" data-color="#f97316"></div>
+                    <div class="color-swatch" style="background:#f59e0b" data-color="#f59e0b"></div>
+                    <div class="color-swatch" style="background:#d97706" data-color="#d97706"></div>
+                    <div class="color-swatch" style="background:#78350f" data-color="#78350f"></div>
+                    <!-- 4) Żółć / zieleń -->
+                    <div class="color-swatch" style="background:#fef08a" data-color="#fef08a"></div>
+                    <div class="color-swatch" style="background:#facc15" data-color="#facc15"></div>
+                    <div class="color-swatch" style="background:#84cc16" data-color="#84cc16"></div>
+                    <div class="color-swatch" style="background:#22c55e" data-color="#22c55e"></div>
+                    <div class="color-swatch" style="background:#059669" data-color="#059669"></div>
+                    <div class="color-swatch" style="background:#14532d" data-color="#14532d"></div>
+                    <!-- 5) Błękit / cyjan -->
+                    <div class="color-swatch" style="background:#bae6fd" data-color="#bae6fd"></div>
+                    <div class="color-swatch" style="background:#38bdf8" data-color="#38bdf8"></div>
+                    <div class="color-swatch" style="background:#3b82f6" data-color="#3b82f6"></div>
+                    <div class="color-swatch" style="background:#4d8df6" data-color="#4d8df6"></div>
+                    <div class="color-swatch" style="background:#1e40af" data-color="#1e40af"></div>
+                    <div class="color-swatch" style="background:#1e3a8a" data-color="#1e3a8a"></div>
+                    <!-- 6) Fiolet -->
+                    <div class="color-swatch" style="background:#ddd6fe" data-color="#ddd6fe"></div>
+                    <div class="color-swatch" style="background:#c084fc" data-color="#c084fc"></div>
+                    <div class="color-swatch" style="background:#a855f7" data-color="#a855f7"></div>
+                    <div class="color-swatch" style="background:#8b5cf6" data-color="#8b5cf6"></div>
+                    <div class="color-swatch" style="background:#6d28d9" data-color="#6d28d9"></div>
+                    <div class="color-swatch" style="background:#3b0764" data-color="#3b0764"></div>
+                </div>
+            </div>
+            <div style="position:relative;">
+                <button class="toolbar-btn" id="fill-color-btn" title="Fill Color" style="position:relative;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z" />
+                        <path d="m5 2 5 5" />
+                        <path d="M2 13h15" />
+                        <path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z" />
+                    </svg>
+                </button>
+                <div id="fill-color-palette" class="color-palette hidden">
+                    <!-- 1) Skala szarości -->
+                    <div class="color-swatch" style="background:#ffffff" data-color="#ffffff"></div>
+                    <div class="color-swatch" style="background:#e8e9ed" data-color="#e8e9ed"></div>
+                    <div class="color-swatch" style="background:#9a9da6" data-color="#9a9da6"></div>
+                    <div class="color-swatch" style="background:#6b6e77" data-color="#6b6e77"></div>
+                    <div class="color-swatch" style="background:#3f4249" data-color="#3f4249"></div>
+                    <div class="color-swatch" style="background:#1a1b1f" data-color="#1a1b1f"></div>
+                    <!-- 2) Czerwień / róż -->
+                    <div class="color-swatch" style="background:#fecaca" data-color="#fecaca"></div>
+                    <div class="color-swatch" style="background:#f87171" data-color="#f87171"></div>
+                    <div class="color-swatch" style="background:#ef4444" data-color="#ef4444"></div>
+                    <div class="color-swatch" style="background:#dc2626" data-color="#dc2626"></div>
+                    <div class="color-swatch" style="background:#ec4899" data-color="#ec4899"></div>
+                    <div class="color-swatch" style="background:#831843" data-color="#831843"></div>
+                    <!-- 3) Pomarańcz / bursztyn -->
+                    <div class="color-swatch" style="background:#fed7aa" data-color="#fed7aa"></div>
+                    <div class="color-swatch" style="background:#fb923c" data-color="#fb923c"></div>
+                    <div class="color-swatch" style="background:#f97316" data-color="#f97316"></div>
+                    <div class="color-swatch" style="background:#f59e0b" data-color="#f59e0b"></div>
+                    <div class="color-swatch" style="background:#d97706" data-color="#d97706"></div>
+                    <div class="color-swatch" style="background:#78350f" data-color="#78350f"></div>
+                    <!-- 4) Żółć / zieleń -->
+                    <div class="color-swatch" style="background:#fef08a" data-color="#fef08a"></div>
+                    <div class="color-swatch" style="background:#facc15" data-color="#facc15"></div>
+                    <div class="color-swatch" style="background:#84cc16" data-color="#84cc16"></div>
+                    <div class="color-swatch" style="background:#22c55e" data-color="#22c55e"></div>
+                    <div class="color-swatch" style="background:#059669" data-color="#059669"></div>
+                    <div class="color-swatch" style="background:#14532d" data-color="#14532d"></div>
+                    <!-- 5) Błękit / cyjan -->
+                    <div class="color-swatch" style="background:#bae6fd" data-color="#bae6fd"></div>
+                    <div class="color-swatch" style="background:#38bdf8" data-color="#38bdf8"></div>
+                    <div class="color-swatch" style="background:#3b82f6" data-color="#3b82f6"></div>
+                    <div class="color-swatch" style="background:#4d8df6" data-color="#4d8df6"></div>
+                    <div class="color-swatch" style="background:#1e40af" data-color="#1e40af"></div>
+                    <div class="color-swatch" style="background:#1e3a8a" data-color="#1e3a8a"></div>
+                    <!-- 6) Fiolet -->
+                    <div class="color-swatch" style="background:#ddd6fe" data-color="#ddd6fe"></div>
+                    <div class="color-swatch" style="background:#c084fc" data-color="#c084fc"></div>
+                    <div class="color-swatch" style="background:#a855f7" data-color="#a855f7"></div>
+                    <div class="color-swatch" style="background:#8b5cf6" data-color="#8b5cf6"></div>
+                    <div class="color-swatch" style="background:#6d28d9" data-color="#6d28d9"></div>
+                    <div class="color-swatch" style="background:#3b0764" data-color="#3b0764"></div>
+                </div>
+            </div>
+            </div>
+
+            <div class="tb-group" role="group" aria-label="Borders and merge">
+
+            <!-- borders -->
+            <div class="tb-wrap">
+                <button class="toolbar-btn" id="border-btn" title="Borders" aria-haspopup="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1" /><path d="M12 4v16M4 12h16" /></svg>
+                </button>
+                <div id="border-menu" class="toolbar-menu border-menu hidden">
+                    <div class="border-grid" id="border-grid"></div>
+                    <div class="border-side">
+                        <button type="button" class="border-side-btn" id="border-color-btn" title="Border color">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20l-5 1 1-5L17 3z"/></svg>
+                            <span class="pen-bar" id="border-color-bar"></span><svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>
+                        </button>
+                        <button type="button" class="border-side-btn" id="border-style-btn" title="Border style">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16" stroke-dasharray="3 3"/><path d="M4 17h16" stroke-dasharray="1 3"/></svg>
+                            <svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="border-color-palette" class="color-palette hidden"></div>
+                <div id="border-style-menu" class="toolbar-menu hidden"></div>
+            </div>
+            <button class="toolbar-btn" title="Merge cells" data-tool="merge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="8" height="12" rx="1" /><rect x="13" y="6" width="8" height="12" rx="1" /></svg>
+            </button>
+            </div>
+
+            <div class="tb-group" role="group" aria-label="Alignment">
+
+            <button class="toolbar-btn" title="Align left" data-tool="align-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="14" y2="12" /><line x1="4" y1="18" x2="18" y2="18" /></svg>
+            </button>
+            <button class="toolbar-btn" title="Align center" data-tool="align-center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6" /><line x1="7" y1="12" x2="17" y2="12" /><line x1="5" y1="18" x2="19" y2="18" /></svg>
+            </button>
+            <button class="toolbar-btn" title="Align right" data-tool="align-right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6" /><line x1="10" y1="12" x2="20" y2="12" /><line x1="6" y1="18" x2="20" y2="18" /></svg>
+            </button>
+                        <span class="tb-gap"></span>
+            <button class="toolbar-btn" title="Align top" data-tool="valign-top" aria-label="Align top">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="4" x2="20" y2="4"/><rect x="8" y="8" width="8" height="11" rx="1"/></svg>
+            </button>
+            <button class="toolbar-btn" title="Align middle" data-tool="valign-middle" aria-label="Align middle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><path d="M8 7h8v10H8z"/></svg>
+            </button>
+            <button class="toolbar-btn" title="Align bottom" data-tool="valign-bottom" aria-label="Align bottom">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="8" y="5" width="8" height="11" rx="1"/></svg>
+            </button>
+            <span class="tb-gap"></span>
+            <button class="toolbar-btn" title="Wrap text" data-tool="wrap" aria-label="Wrap text">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><path d="M3 12h15a3 3 0 1 1 0 6h-4"/><polyline points="16 16 14 18 16 20"/><line x1="3" y1="18" x2="10" y2="18"/></svg>
+            </button>
+            </div>
+
+            <div class="tb-group" role="group" aria-label="Number format">
+
+            <!-- number formats -->
+            <button class="toolbar-btn" id="currency-btn" title="Format as currency" data-tool="format-currency" style="font-size:14px; font-weight:600;">$</button>
+            <button class="toolbar-btn" title="Format as percent" data-tool="format-percent" style="font-size:14px; font-weight:600;">%</button>
+            <button class="toolbar-btn" title="Thousands separator" data-tool="format-comma" style="font-size:14px; font-weight:600;">,</button>
+            <button class="toolbar-btn dec-btn" title="Decrease decimal places" data-tool="decimals-down" aria-label="Decrease decimal places">
+                <span>.0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M10 6l-6 6 6 6"/></svg>
+            </button>
+            <button class="toolbar-btn dec-btn" title="Increase decimal places" data-tool="decimals-up" aria-label="Increase decimal places">
+                <span>.00</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg>
+            </button>
+            <div class="tb-wrap">
+                <button class="toolbar-btn toolbar-select fmt-btn" id="format-btn" title="More formats" aria-haspopup="listbox">123</button>
+                <div id="format-menu" class="toolbar-menu format-menu hidden" role="listbox"></div>
+            </div>
+            </div>
+
+            <div class="tb-group" role="group" aria-label="Data rules">
+            <button class="toolbar-btn" title="Data validation (drop-down lists, limits)" data-tool="validation" aria-label="Data validation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 11 2.5 2.5L16 8"/></svg>
+            </button>
+            <button class="toolbar-btn" title="Conditional formatting" data-tool="condformat" aria-label="Conditional formatting">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="currentColor" fill-opacity=".35"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="currentColor" fill-opacity=".7"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+            </button>
+            </div>
+
+            <div class="tb-group" role="group" aria-label="View and search">            <div class="tb-wrap">
+                <button class="toolbar-btn toolbar-select" id="freeze-btn" data-tool="freeze" title="Freeze rows and columns" aria-haspopup="listbox">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg><svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>
+                </button>
+                <div id="freeze-menu" class="toolbar-menu hidden" role="listbox"></div>
+            </div>
+            <button class="toolbar-btn" title="Find and replace (Ctrl+F / Ctrl+H)" data-tool="find" aria-label="Find and replace (Ctrl+F / Ctrl+H)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+            </div>
+
+            <div class="tb-group" role="group" aria-label="Clear">
+            <button class="toolbar-btn" title="Clear formatting" data-tool="clear">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16" /><path d="M9 4v16" /><path d="m14 15 5 5" /><path d="m19 15-5 5" /></svg>
+            </button>
+            </div>
+        </div>
+
+        <div class="formula-bar">
+            <input type="text" class="cell-ref" value="A1" spellcheck="false" autocomplete="off" aria-label="Name box: cell, range or named range">
+            <div class="formula-icon">fx</div>
+            <input type="text" class="formula-input" value="">
+        </div>
+
+        <div class="grid-container" id="grid-container"></div>
+
+        <div class="add-rows-bar" id="add-rows-bar">
+            <button id="add-1000-rows-btn" class="add-rows-btn">Add</button>
+            <input type="number" id="add-rows-input" value="1000" class="add-rows-input">
+            <span>more rows at the bottom</span>
+        </div>
+
+        <div class="bottom-sheet-tabs" id="bottom-sheet-tabs">
+            <div class="sheet-tab active">Sheet1</div>
+            <div class="sheet-tab-add">+</div>
+        </div>
+        <span id="save-status" data-state="saved" role="status" aria-live="polite">Saved</span>
+    </main>
+
+    <div id="context-menu" class="context-menu hidden">
+        <div class="menu-row">
+            <button class="menu-btn" data-action="cut">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                    <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                    <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                </svg>
+                <span>Cut</span>
+            </button>
+            <button class="menu-btn" data-action="copy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Copy</span>
+            </button>
+            <button class="menu-btn" data-action="paste">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                </svg>
+                <span>Paste</span>
+            </button>
+        </div>
+
+        <div class="menu-group" id="paste-special-row">
+            <button class="menu-btn w-full justify-between" id="paste-special-btn" data-keep-open="true">
+                <div class="flex items-center gap-2">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                        <path d="M12 11v6" />
+                        <path d="m9 14 3 3 3-3" />
+                    </svg>
+                    <span>Paste special</span>
+                </div>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                </svg>
+            </button>
+            <div class="submenu-accordion hidden" id="paste-special-submenu">
+                <div class="submenu-content">
+                    <button class="menu-btn" data-action="paste-values">Values only</button>
+                    <button class="menu-btn" data-action="paste-format">Format only</button>
+                    <button class="menu-btn" data-action="paste-formula">Formula only</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-divider"></div>
+
+        <div class="menu-row">
+            <div class="menu-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                <span>Insert row:</span>
+            </div>
+            <div class="menu-btn-group">
+                <button class="menu-btn-small" title="Insert row above" data-action="insert-row-above" data-keep-open="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m18 15-6-6-6 6" />
+                    </svg>
+                </button>
+                <button class="menu-btn-small" title="Insert row below" data-action="insert-row-below" data-keep-open="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-row">
+            <div class="menu-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                <span>Insert column:</span>
+            </div>
+            <div class="menu-btn-group">
+                <button class="menu-btn-small" title="Insert column left" data-action="insert-col-left" data-keep-open="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                </button>
+                <button class="menu-btn-small" title="Insert column right" data-action="insert-col-right" data-keep-open="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m9 18 6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-row">
+            <div class="menu-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                    <path d="M10 11v6M14 11v6" />
+                </svg>
+                <span>Delete:</span>
+            </div>
+            <div class="menu-btn-group">
+                <button class="menu-btn-text" data-action="delete-row">Row</button>
+                <button class="menu-btn-text" data-action="delete-col">Column</button>
+                <button class="menu-btn-text" data-action="delete-cell">Cell</button>
+            </div>
+        </div>
+
+        <div class="menu-divider"></div>
+
+        <div class="menu-row">
+            <div class="menu-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><path d="m1 1 22 22" /></svg>
+                <span>Hide:</span>
+            </div>
+            <div class="menu-btn-group">
+                <button class="menu-btn-text" data-action="hide-rows">Row</button>
+                <button class="menu-btn-text" data-action="hide-cols">Column</button>
+                <button class="menu-btn-text" data-action="unhide" title="Show hidden rows and columns in (or next to) the selection">Unhide</button>
+            </div>
+        </div>
+        <div class="menu-row">
+            <div class="menu-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 3v18" /></svg>
+                <span>Freeze:</span>
+            </div>
+            <div class="menu-btn-group">
+                <button class="menu-btn-text" data-action="freeze-rows" title="Freeze rows up to the selected one">Rows</button>
+                <button class="menu-btn-text" data-action="freeze-cols" title="Freeze columns up to the selected one">Cols</button>
+                <button class="menu-btn-text" data-action="freeze-none">None</button>
+            </div>
+        </div>
+
+        <div class="menu-divider"></div>
+
+        <div class="menu-row">
+            <div class="menu-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 5h10" />
+                    <path d="M11 9h7" />
+                    <path d="M11 13h4" />
+                    <path d="m3 17 3 3 3-3" />
+                    <path d="M6 18V4" />
+                </svg>
+                <span>Sort & Filter:</span>
+            </div>
+            <div class="menu-btn-group">
+                <button class="menu-btn-small" title="Sort Ascending (A-Z)" data-action="sort-asc" data-keep-open="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m3 8 4-4 4 4" />
+                        <path d="M7 4v16" />
+                        <path d="M11 12h10" />
+                        <path d="M11 16h7" />
+                        <path d="M11 20h4" />
+                    </svg>
+                </button>
+                <button class="menu-btn-small" title="Sort Descending (Z-A)" data-action="sort-desc" data-keep-open="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m3 16 4 4 4-4" />
+                        <path d="M7 20V4" />
+                        <path d="M11 12h10" />
+                        <path d="M11 16h7" />
+                        <path d="M11 20h4" />
+                    </svg>
+                </button>
+                <button class="menu-btn-small" title="Filter by value" data-action="filter" data-keep-open="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                    </svg>
+                </button>
+                <button class="menu-btn-small" title="Clear Filter" data-action="clear-filter" data-keep-open="true" style="color: var(--danger);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-divider"></div>
+
+        <div class="menu-row">
+            <button class="menu-btn" data-action="define-name">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" /><circle cx="7" cy="7" r="1.5" /></svg>
+                <span>Define named range…</span>
+            </button>
+        </div>
+        <div class="menu-row">
+            <button class="menu-btn" data-action="manage-names">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
+                <span>Named ranges…</span>
+            </button>
+        </div>
+        <div class="menu-row">
+            <button class="menu-btn" data-action="data-validation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m8 11 2.5 2.5L16 8" /></svg>
+                <span>Data validation…</span>
+            </button>
+        </div>
+        <div class="menu-row">
+            <button class="menu-btn" data-action="cond-format">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /></svg>
+                <span>Conditional formatting…</span>
+            </button>
+        </div>
+        <div class="menu-row">
+            <button class="menu-btn" data-action="create-table">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M9 4v16" /></svg>
+                <span>Create table…</span>
+            </button>
+        </div>
+        <div class="menu-row">
+            <button class="menu-btn" data-action="manage-tables">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M3 15h18M9 10v10" /></svg>
+                <span>Tables…</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="size-menu" class="size-menu hidden">
+        <div class="size-menu-row" id="size-menu-width-row">
+            <label>Width:</label>
+            <input type="number" id="size-menu-width" min="20" max="800">
+        </div>
+        <div class="size-menu-row" id="size-menu-height-row">
+            <label>Height:</label>
+            <input type="number" id="size-menu-height" min="10" max="200">
+        </div>
+        <button id="size-menu-apply" class="size-menu-btn">Apply</button>
+    </div>
+
+    <div id="filter-menu" class="filter-menu hidden">
+        <div class="filter-option" id="filter-sort-asc">Sort A to Z</div>
+        <div class="filter-option" id="filter-sort-desc">Sort Z to A</div>
+        <div class="filter-option" id="filter-clear" style="color: var(--danger);">Clear Filter</div>
+        <div class="filter-search">
+            <input type="text" id="filter-search-input" placeholder="Search values...">
+        </div>
+        <div class="filter-actions">
+            <div><a href="#" id="filter-select-all">Select all</a> - <a href="#" id="filter-select-none">Clear</a></div>
+            <span id="filter-count">Displaying X</span>
+        </div>
+        <div class="filter-list" id="filter-list"></div>
+        <div class="filter-footer">
+            <button id="filter-cancel">Cancel</button>
+            <button id="filter-ok">OK</button>
+        </div>
+    </div>
+
+    <script src="js/formula.js"></script>
+    <script src="js/sql.js"></script>
+    <script src="js/formats.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/files.js"></script>
+    <script src="js/dialogs.js"></script>
+    <script src="js/names.js"></script>
+    <script src="js/tables.js"></script>
+    <script src="js/formula-hints.js"></script>
+    <script src="js/formula-assist.js"></script>
+    <script src="js/spreadsheet.js"></script>
+    <script src="js/rules.js"></script>
+    <script src="js/xlsx.js"></script>
+    <script src="js/xlsx-read.js"></script>
+    <script src="js/dashdata.js"></script>
+    <script src="js/dashtemplates.js"></script>
+    <script src="js/seeddash.js"></script>
+    <script src="js/seed.js"></script>
+    <script src="js/find.js"></script>
+    <script src="js/workspace.js"></script>
+    <script src="js/dashhost.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/dashboards.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+
+</html>

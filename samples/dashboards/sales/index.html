@@ -1,0 +1,35 @@
+<header class="top">
+    <div>
+        <h1>Sales overview</h1>
+        <p class="sub" id="sub">Loading orders...</p>
+    </div>
+    <div class="chips" id="regions" role="group" aria-label="Region"></div>
+</header>
+
+<p class="note" id="note"></p>
+
+<section class="grid kpis" id="kpis"></section>
+
+<section class="grid two">
+    <div class="card">
+        <h2>Revenue by month</h2>
+        <div class="chart tall"><canvas id="c-month"></canvas></div>
+    </div>
+    <div class="card">
+        <h2>Revenue by category</h2>
+        <div class="chart tall"><canvas id="c-cat"></canvas></div>
+    </div>
+</section>
+
+<section class="grid two">
+    <div class="card">
+        <h2>Top products</h2>
+        <table id="t-products"></table>
+    </div>
+    <div class="card">
+        <h2>Revenue by channel</h2>
+        <div class="chart short"><canvas id="c-channel"></canvas></div>
+    </div>
+</section>
+
+<p class="foot">Data: <code>sales_2024.csv</code> loaded with <code>KAM.range()</code>. Pick a region above - everything recalculates in the page.</p>

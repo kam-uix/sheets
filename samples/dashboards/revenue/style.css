@@ -1,0 +1,52 @@
+.kpis .kpi:nth-child(1) {
+    --accent-c: var(--accent);
+}
+
+.kpis .kpi:nth-child(2) {
+    --accent-c: var(--orange);
+}
+
+.kpis .kpi:nth-child(3) {
+    --accent-c: var(--green);
+}
+
+.kpis .kpi:nth-child(4) {
+    --accent-c: var(--purple);
+}
+
+#t-att td.cell {
+    text-align: center;
+    padding: 6px;
+}
+
+#t-att td.cell > span {
+    display: block;
+    padding: 9px 0;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+#t-att .ok {
+    background: color-mix(in srgb, var(--green) 20%, transparent);
+    color: var(--green);
+}
+
+#t-att .mid {
+    background: color-mix(in srgb, var(--amber) 20%, transparent);
+    color: var(--amber);
+}
+
+#t-att .low {
+    background: color-mix(in srgb, var(--red) 20%, transparent);
+    color: var(--red);
+}
+
+#t-att tr.total td {
+    border-top: 2px solid var(--line);
+    font-weight: 650;
+}
+
+#t-att th.c {
+    text-align: center;
+}

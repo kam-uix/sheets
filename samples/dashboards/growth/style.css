@@ -1,0 +1,64 @@
+.kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 1180px) {
+    .kpis {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.kpi .spark {
+    position: absolute;
+    right: 14px;
+    top: 38px;
+    width: 92px;
+    height: 38px;
+    opacity: .95;
+}
+
+.kpi .value {
+    font-size: 26px;
+}
+
+.kpi .meta {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+}
+
+.rows {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.rowi .top2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.rowi .top2 b {
+    font-weight: 600;
+}
+
+.rowi .top2 span {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+code.q {
+    display: block;
+    margin-top: 16px;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    color: var(--muted);
+}

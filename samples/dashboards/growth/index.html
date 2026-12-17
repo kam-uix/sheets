@@ -1,0 +1,43 @@
+<header class="top">
+    <div>
+        <h1>Growth metrics</h1>
+        <p class="sub" id="sub">Loading...</p>
+    </div>
+    <div class="chips" id="range" role="group" aria-label="Period">
+        <button class="chip" data-n="6">6 months</button>
+        <button class="chip" data-n="12">12 months</button>
+        <button class="chip on" data-n="24">All 24</button>
+    </div>
+</header>
+
+<p class="note" id="note"></p>
+
+<section class="grid kpis" id="kpis"></section>
+
+<section class="grid two">
+    <div class="card">
+        <h2>Visitors &amp; sign-ups</h2>
+        <div class="chart tall"><canvas id="c-growth"></canvas></div>
+    </div>
+    <div class="card">
+        <h2>Monthly recurring revenue</h2>
+        <div class="chart tall"><canvas id="c-mrr"></canvas></div>
+    </div>
+</section>
+
+<section class="grid three">
+    <div class="card">
+        <h2>Active MRR by segment</h2>
+        <div id="l-seg"></div>
+    </div>
+    <div class="card">
+        <h2>Customers by country</h2>
+        <div id="l-country"></div>
+    </div>
+    <div class="card">
+        <h2>Plan mix</h2>
+        <div class="chart short"><canvas id="c-plan"></canvas></div>
+    </div>
+</section>
+
+<p class="foot">Data: <code>monthly_metrics.csv</code> via <code>KAM.range()</code>; customer cards via <code>KAM.sql()</code> on <code>customers.csv</code>.</p>

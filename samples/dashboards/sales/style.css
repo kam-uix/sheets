@@ -1,0 +1,33 @@
+.kpis .kpi:nth-child(1) {
+    --accent-c: var(--accent);
+}
+
+.kpis .kpi:nth-child(2) {
+    --accent-c: var(--green);
+}
+
+.kpis .kpi:nth-child(3) {
+    --accent-c: var(--orange);
+}
+
+.kpis .kpi:nth-child(4) {
+    --accent-c: var(--purple);
+}
+
+#t-products td.bar-cell {
+    width: 34%;
+}
+
+#t-products .rank {
+    color: var(--muted);
+    width: 28px;
+}
+
+.swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    margin-right: 9px;
+    vertical-align: baseline;
+}
